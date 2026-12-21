@@ -1,0 +1,101 @@
+{
+  "label": "1m_before",
+  "db_size": "528 MB",
+  "index_count": 9,
+  "row_counts": {
+    "users": 100000,
+    "stores": 20000,
+    "products": 1000000,
+    "orders": 1000000,
+    "order_items": 2500000
+  },
+  "queries": {
+    "products_default_page1": {
+      "execution_time_ms": 543.052,
+      "planning_time_ms": 0.379,
+      "root_node": "Limit",
+      "scans": [
+        "Seq Scan(products)",
+        "Seq Scan(stores)"
+      ],
+      "shared_hit_blocks": 10772,
+      "shared_read_blocks": 18568
+    },
+    "products_count_all": {
+      "execution_time_ms": 111.818,
+      "planning_time_ms": 0.077,
+      "root_node": "Aggregate",
+      "scans": [
+        "Index Only Scan(products via products_pkey)"
+      ],
+      "shared_hit_blocks": 2738,
+      "shared_read_blocks": 0
+    },
+    "products_search_honey": {
+      "execution_time_ms": 1205.28,
+      "planning_time_ms": 1.939,
+      "root_node": "Limit",
+      "scans": [
+        "Seq Scan(products)",
+        "Seq Scan(stores)"
+      ],
+      "shared_hit_blocks": 11322,
+      "shared_read_blocks": 18018
+    },
+    "products_filter_city_price_rating_sales": {
+      "execution_time_ms": 232.32,
+      "planning_time_ms": 0.45,
+      "root_node": "Limit",
+      "scans": [
+        "Seq Scan(products)",
+        "Seq Scan(stores)"
+      ],
+      "shared_hit_blocks": 11588,
+      "shared_read_blocks": 17736
+    },
+    "store_products_page1": {
+      "execution_time_ms": 143.343,
+      "planning_time_ms": 0.089,
+      "root_node": "Limit",
+      "scans": [
+        "Seq Scan(products)"
+      ],
+      "shared_hit_blocks": 10407,
+      "shared_read_blocks": 17454
+    },
+    "orders_search_honey_in": {
+      "execution_time_ms": 1616.699,
+      "planning_time_ms": 1.095,
+      "root_node": "Limit",
+      "scans": [
+        "Seq Scan(orders)",
+        "Seq Scan(order_items)",
+        "Seq Scan(products)"
+      ],
+      "shared_hit_blocks": 11315,
+      "shared_read_blocks": 38750
+    },
+    "orders_search_honey_exists": {
+      "execution_time_ms": 1618.402,
+      "planning_time_ms": 0.618,
+      "root_node": "Limit",
+      "scans": [
+        "Seq Scan(orders)",
+        "Seq Scan(order_items)",
+        "Seq Scan(products)"
+      ],
+      "shared_hit_blocks": 12047,
+      "shared_read_blocks": 38018
+    },
+    "products_deep_offset_page5000": {
+      "execution_time_ms": 493.34,
+      "planning_time_ms": 0.123,
+      "root_node": "Limit",
+      "scans": [
+        "Seq Scan(products)"
+      ],
+      "shared_hit_blocks": 11246,
+      "shared_read_blocks": 16615
+    }
+  }
+}

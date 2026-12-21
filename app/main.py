@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 
 from app import models  # noqa: F401
 from app.core.database import Base, engine, get_db
-from app.routers import auth, products, stores, users
+from app.routers import auth, orders, products, stores, users
 
 Base.metadata.create_all(bind=engine)
 
@@ -14,6 +14,7 @@ app.include_router(auth.router)
 app.include_router(users.router)
 app.include_router(stores.router)
 app.include_router(products.router)
+app.include_router(orders.router)
 
 
 @app.get("/health")

@@ -17,6 +17,8 @@ class ProductResponse(BaseModel):
     name: str
     description: str | None
     price: int
+    rating: float
+    sales_count: int
     stock: int
 
     model_config = ConfigDict(from_attributes=True)
@@ -26,6 +28,8 @@ class ProductListItem(BaseModel):
     id: int
     name: str
     price: int
+    rating: float
+    sales_count: int
     stock: int
     store: StoreBrief
 
@@ -36,6 +40,8 @@ class ProductListResponse(BaseModel):
     items: list[ProductListItem]
     total: int
     page: int
+    has_next: bool = False
+    total_is_capped: bool = False
 
 
 class ProductDetail(ProductResponse):

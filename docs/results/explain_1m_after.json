@@ -1,0 +1,101 @@
+{
+  "label": "1m_after",
+  "db_size": "931 MB",
+  "index_count": 26,
+  "row_counts": {
+    "users": 100000,
+    "stores": 20000,
+    "products": 1000000,
+    "orders": 1000000,
+    "order_items": 2500000
+  },
+  "queries": {
+    "products_default_page1": {
+      "execution_time_ms": 13.921,
+      "planning_time_ms": 2.66,
+      "root_node": "Limit",
+      "scans": [
+        "Index Scan(products via idx_products_created_at_id)",
+        "Index Scan(stores via stores_pkey)"
+      ],
+      "shared_hit_blocks": 33,
+      "shared_read_blocks": 50
+    },
+    "products_count_all": {
+      "execution_time_ms": 186.13,
+      "planning_time_ms": 0.145,
+      "root_node": "Aggregate",
+      "scans": [
+        "Index Only Scan(products via idx_products_store_id)"
+      ],
+      "shared_hit_blocks": 875,
+      "shared_read_blocks": 0
+    },
+    "products_search_honey": {
+      "execution_time_ms": 9.887,
+      "planning_time_ms": 5.504,
+      "root_node": "Limit",
+      "scans": [
+        "Index Scan(products via idx_products_created_at_id)",
+        "Index Scan(stores via stores_pkey)"
+      ],
+      "shared_hit_blocks": 89,
+      "shared_read_blocks": 53
+    },
+    "products_filter_city_price_rating_sales": {
+      "execution_time_ms": 151.118,
+      "planning_time_ms": 0.764,
+      "root_node": "Limit",
+      "scans": [
+        "Index Scan(products via idx_products_sales_count_id)",
+        "Index Scan(stores via stores_pkey)"
+      ],
+      "shared_hit_blocks": 487,
+      "shared_read_blocks": 1641
+    },
+    "store_products_page1": {
+      "execution_time_ms": 1.742,
+      "planning_time_ms": 0.222,
+      "root_node": "Limit",
+      "scans": [
+        "Index Scan(products via idx_products_store_created_id)"
+      ],
+      "shared_hit_blocks": 6,
+      "shared_read_blocks": 17
+    },
+    "orders_search_honey_in": {
+      "execution_time_ms": 33.781,
+      "planning_time_ms": 5.979,
+      "root_node": "Limit",
+      "scans": [
+        "Index Scan(orders via idx_orders_buyer_created_id)",
+        "Index Only Scan(order_items via idx_order_items_order_product)",
+        "Index Scan(products via products_pkey)"
+      ],
+      "shared_hit_blocks": 669,
+      "shared_read_blocks": 144
+    },
+    "orders_search_honey_exists": {
+      "execution_time_ms": 1.572,
+      "planning_time_ms": 1.457,
+      "root_node": "Limit",
+      "scans": [
+        "Index Scan(orders via idx_orders_buyer_created_id)",
+        "Index Only Scan(order_items via idx_order_items_order_product)",
+        "Index Scan(products via products_pkey)"
+      ],
+      "shared_hit_blocks": 813,
+      "shared_read_blocks": 0
+    },
+    "products_deep_offset_page5000": {
+      "execution_time_ms": 720.558,
+      "planning_time_ms": 0.218,
+      "root_node": "Limit",
+      "scans": [
+        "Index Scan(products via idx_products_created_at_id)"
+      ],
+      "shared_hit_blocks": 95473,
+      "shared_read_blocks": 4933
+    }
+  }
+}

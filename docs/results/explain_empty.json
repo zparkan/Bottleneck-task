@@ -1,0 +1,91 @@
+{
+  "label": "empty",
+  "db_size": "8478 kB",
+  "index_count": 9,
+  "row_counts": {
+    "users": 10,
+    "stores": 5,
+    "products": 20,
+    "orders": 10,
+    "order_items": 20
+  },
+  "queries": {
+    "products_default_page1": {
+      "execution_time_ms": 0.129,
+      "planning_time_ms": 0.456,
+      "root_node": "Limit",
+      "scans": [
+        "Seq Scan(products)",
+        "Seq Scan(stores)"
+      ],
+      "shared_hit_blocks": 8,
+      "shared_read_blocks": 0
+    },
+    "products_count_all": {
+      "execution_time_ms": 0.025,
+      "planning_time_ms": 0.04,
+      "root_node": "Aggregate",
+      "scans": [
+        "Seq Scan(products)"
+      ],
+      "shared_hit_blocks": 1,
+      "shared_read_blocks": 0
+    },
+    "products_search_honey": {
+      "execution_time_ms": 0.155,
+      "planning_time_ms": 1.824,
+      "root_node": "Limit",
+      "scans": [
+        "Seq Scan(products)",
+        "Seq Scan(stores)"
+      ],
+      "shared_hit_blocks": 4,
+      "shared_read_blocks": 0
+    },
+    "products_filter_city_price_rating_sales": {
+      "execution_time_ms": 0.07,
+      "planning_time_ms": 0.308,
+      "root_node": "Limit",
+      "scans": [
+        "Seq Scan(products)",
+        "Seq Scan(stores)"
+      ],
+      "shared_hit_blocks": 2,
+      "shared_read_blocks": 0
+    },
+    "store_products_page1": {
+      "execution_time_ms": 0.021,
+      "planning_time_ms": 0.045,
+      "root_node": "Limit",
+      "scans": [
+        "Seq Scan(products)"
+      ],
+      "shared_hit_blocks": 1,
+      "shared_read_blocks": 0
+    },
+    "orders_search_honey_in": {
+      "execution_time_ms": 0.097,
+      "planning_time_ms": 0.366,
+      "root_node": "Limit",
+      "scans": [
+        "Seq Scan(orders)",
+        "Seq Scan(order_items)",
+        "Seq Scan(products)"
+      ],
+      "shared_hit_blocks": 3,
+      "shared_read_blocks": 0
+    },
+    "orders_search_honey_exists": {
+      "execution_time_ms": 0.116,
+      "planning_time_ms": 0.313,
+      "root_node": "Limit",
+      "scans": [
+        "Seq Scan(orders)",
+        "Seq Scan(order_items)",
+        "Seq Scan(products)"
+      ],
+      "shared_hit_blocks": 3,
+      "shared_read_blocks": 0
+    }
+  }
+}

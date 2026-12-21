@@ -13,8 +13,16 @@ if not DATABASE_URL:
         "DATABASE_URL is not set. Copy .env.example to .env and fill it in."
     )
 
-# engine = اتصال اصلی به دیتابیس (یک بار ساخته می‌شود)
-engine = create_engine(DATABASE_URL)
+# engine = اتصال اصلی به دیتابیس با Connection Pool بهینه شده
+# پیش‌فرض SQLAlchemy فقط pool_size=5 و max_overflow=10 است (حداکثر 15 اتصال همزمان).
+engine = create_engine(
+    DATABASE_URL,
+    pool_size=int(os.getenv("DB_POOL_SIZE", "20")),
+    max_overflow=int(os.getenv("DB_MAX_OVERFLOW", "30")),
+    pool_timeout=int(os.getenv("DB_POOL_TIMEOUT", "30")),
+    pool_recycle=1800,
+    pool_pre_ping=True,
+)
 
 # SessionLocal = کارخانه‌ای که برای هر درخواست یک session (گفتگو با دیتابیس) می‌سازد
 SessionLocal = sessionmaker(bind=engine, autoflush=False)

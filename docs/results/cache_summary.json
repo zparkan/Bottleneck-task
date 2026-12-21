@@ -1,0 +1,198 @@
+{
+  "single_request": {
+    "off": {
+      "/v1/analytics/platform": {
+        "elapsed_ms": 7323.09,
+        "x_cache": "BYPASS",
+        "cache_control": "no-store"
+      },
+      "/v1/analytics/top-products?limit=10": {
+        "elapsed_ms": 11409.83,
+        "x_cache": "BYPASS",
+        "cache_control": "no-store"
+      },
+      "/v1/stores/1/stats": {
+        "elapsed_ms": 79.69,
+        "x_cache": "BYPASS",
+        "cache_control": "no-store"
+      }
+    },
+    "ttl_cold": {
+      "/v1/analytics/platform": {
+        "elapsed_ms": 13483.9,
+        "x_cache": "MISS",
+        "cache_control": "public, max-age=60"
+      },
+      "/v1/analytics/top-products?limit=10": {
+        "elapsed_ms": 15366.64,
+        "x_cache": "MISS",
+        "cache_control": "public, max-age=60"
+      },
+      "/v1/stores/1/stats": {
+        "elapsed_ms": 16.54,
+        "x_cache": "MISS",
+        "cache_control": "public, max-age=60"
+      }
+    },
+    "ttl_warm": {
+      "/v1/analytics/platform": {
+        "elapsed_ms": 6.07,
+        "x_cache": "HIT",
+        "cache_control": "public, max-age=60"
+      },
+      "/v1/analytics/top-products?limit=10": {
+        "elapsed_ms": 28.88,
+        "x_cache": "HIT",
+        "cache_control": "public, max-age=60"
+      },
+      "/v1/stores/1/stats": {
+        "elapsed_ms": 4.97,
+        "x_cache": "HIT",
+        "cache_control": "public, max-age=60"
+      }
+    },
+    "inv_cold": {
+      "/v1/analytics/platform": {
+        "elapsed_ms": 6342.33,
+        "x_cache": "MISS",
+        "cache_control": "no-cache"
+      },
+      "/v1/analytics/top-products?limit=10": {
+        "elapsed_ms": 7423.09,
+        "x_cache": "MISS",
+        "cache_control": "no-cache"
+      },
+      "/v1/stores/1/stats": {
+        "elapsed_ms": 15.53,
+        "x_cache": "MISS",
+        "cache_control": "no-cache"
+      }
+    },
+    "inv_warm": {
+      "/v1/analytics/platform": {
+        "elapsed_ms": 15.96,
+        "x_cache": "HIT",
+        "cache_control": "no-cache"
+      },
+      "/v1/analytics/top-products?limit=10": {
+        "elapsed_ms": 4.34,
+        "x_cache": "HIT",
+        "cache_control": "no-cache"
+      },
+      "/v1/stores/1/stats": {
+        "elapsed_ms": 27.95,
+        "x_cache": "HIT",
+        "cache_control": "no-cache"
+      }
+    }
+  },
+  "cache_stats": {
+    "off": {
+      "mode": "off",
+      "ttl_seconds": null,
+      "connected": false,
+      "hits": 0,
+      "misses": 0,
+      "hit_ratio": 0.0,
+      "invalidations": 0,
+      "keys_count": 0,
+      "used_memory_human": "0B"
+    },
+    "ttl": {
+      "mode": "ttl",
+      "ttl_seconds": 60,
+      "connected": true,
+      "hits": 2095,
+      "misses": 23,
+      "hit_ratio": 0.9891,
+      "invalidations": 0,
+      "keys_count": 25,
+      "used_memory_human": "929.98K"
+    },
+    "invalidation": {
+      "mode": "invalidation",
+      "ttl_seconds": null,
+      "connected": true,
+      "hits": 2094,
+      "misses": 23,
+      "hit_ratio": 0.9891,
+      "invalidations": 0,
+      "keys_count": 25,
+      "used_memory_human": "1.01M"
+    }
+  },
+  "verification": {
+    "ttl": {
+      "mode": "ttl",
+      "store_id": 1,
+      "product_id": 680000,
+      "order_created_id": 1000001,
+      "invalidated_keys": 0,
+      "cold_read": {
+        "x_cache": "MISS",
+        "ms": 38.35,
+        "total_orders": 50,
+        "total_units_sold": 250,
+        "total_revenue": 29750000
+      },
+      "warm_read": {
+        "x_cache": "HIT",
+        "ms": 7.75,
+        "total_orders": 50,
+        "total_units_sold": 250,
+        "total_revenue": 29750000
+      },
+      "after_order_read_1": {
+        "x_cache": "HIT",
+        "ms": 7.56,
+        "total_orders": 50,
+        "total_units_sold": 250,
+        "total_revenue": 29750000,
+        "is_stale": true
+      },
+      "after_order_read_2": {
+        "x_cache": "HIT",
+        "ms": 17.42,
+        "total_orders": 50,
+        "total_units_sold": 250,
+        "total_revenue": 29750000
+      }
+    },
+    "invalidation": {
+      "mode": "invalidation",
+      "store_id": 1,
+      "product_id": 680000,
+      "order_created_id": 1000002,
+      "invalidated_keys": 1,
+      "cold_read": {
+        "x_cache": "MISS",
+        "ms": 21.71,
+        "total_orders": 51,
+        "total_units_sold": 251,
+        "total_revenue": 30180000
+      },
+      "warm_read": {
+        "x_cache": "HIT",
+        "ms": 27.94,
+        "total_orders": 51,
+        "total_units_sold": 251,
+        "total_revenue": 30180000
+      },
+      "after_order_read_1": {
+        "x_cache": "MISS",
+        "ms": 34.85,
+        "total_orders": 52,
+        "total_units_sold": 252,
+        "total_revenue": 30610000,
+        "is_stale": false
+      },
+      "after_order_read_2": {
+        "x_cache": "HIT",
+        "ms": 14.66,
+        "total_orders": 52,
+        "total_units_sold": 252,
+        "total_revenue": 30610000
+      }
+    }
+  }
+}

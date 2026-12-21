@@ -1,6 +1,23 @@
 from datetime import datetime
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
+
+
+class OrderCreateItem(BaseModel):
+    product_id: int = Field(..., ge=1)
+    quantity: int = Field(..., ge=1, le=1000)
+
+
+class OrderCreateRequest(BaseModel):
+    items: list[OrderCreateItem] = Field(..., min_length=1)
+
+
+class OrderCreateResponse(BaseModel):
+    id: int
+    total_price: int
+    created_at: datetime
+    invalidated_keys: int = 0
+    cache_mode: str
 
 
 class OrderItemResponse(BaseModel):

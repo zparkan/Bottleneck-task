@@ -11,11 +11,29 @@ A REST API for an online marketplace, built with **FastAPI**, **PostgreSQL** and
 | GET | `/v1/users/me` | login | Current user info |
 | POST | `/v1/stores` | login | Create a store (supports `city`) |
 | GET | `/v1/stores/{store_id}` | public | Store details |
+| GET | `/v1/stores/{store_id}/stats` | public | Store sales analytics (orders, units, GMV, averages, top 5 products) — Redis cached |
 | GET | `/v1/stores/{store_id}/products` | public | Paginated products of a store |
 | POST | `/v1/stores/{store_id}/products` | store owner | Add a product to a store |
 | GET | `/v1/products` | public | List/search products (`q`, `min_price`, `max_price`, `min_rating`, `city`, `sort`, `page`, `limit`, `include_total`, `exact_count`) |
 | GET | `/v1/products/{product_id}` | public | Product details |
 | GET | `/v1/orders` | login | Current user's orders (`q` searches orders by product name, e.g. `عسل`) |
+| POST | `/v1/orders` | login | Create a new order (invalidates affected Redis keys when `CACHE_MODE=invalidation`) |
+| GET | `/v1/analytics/platform` | public | Platform-wide GMV, avg cart value & sales by city — Redis cached |
+| GET | `/v1/analytics/top-products` | public | Best-selling products across `order_items` — Redis cached |
+| GET | `/v1/cache/stats` | public | Cache mode, hits, misses, hit ratio & Redis memory usage |
+| DELETE | `/v1/cache` | public | Flush cache and reset metrics |
+
+## Redis caching report & benchmarks
+
+See the full Persian caching report with concepts, TTL vs Invalidation proof, `Hit Ratio`, and comparison charts in [`docs/CACHE_REPORT.md`](docs/CACHE_REPORT.md).
+
+```bash
+# Run full before/after Redis cache benchmark (off | ttl | invalidation)
+python scripts/run_cache_bench.py
+
+# Regenerate cache comparison charts in docs/charts/cache_*.png
+python scripts/generate_cache_charts.py
+```
 
 ## Load testing & optimization report
 
